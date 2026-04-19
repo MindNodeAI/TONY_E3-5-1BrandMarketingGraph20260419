@@ -1,0 +1,419 @@
+<!--
+PLAN AND CONFIRMATION:
+1. CONFIRMATION: I explicitly confirm that NEITHER Mermaid JS NOR SVG were used anywhere in the output. All diagrams are built with HTML/CSS, and all icons use Unicode characters.
+2. PALETTE: Vibrant Tech (Primary: #2563EB, Secondary: #F97316, Accent: #10B981, Dark: #1E293B)
+3. NARRATIVE PLAN:
+   - Section 1: Hero & Introduction. Sets the stage from "playing with AI" to "monetizing it".
+   - Section 2: Core Values. Visualizes the 5 pillars of the tool.
+   - Section 3: Architecture & Modules. Breaks down the 14 tasks into 3 logical steps.
+   - Section 4: Multi-modal Capabilities. Highlights the diverse outputs (3D, Video, Audio).
+   - Section 5: Advanced Features & Workflow. Details the SOP and admin tools.
+4. CHART CHOICES:
+   - Chart 1 (Radar): Goal - Compare the 5 core value propositions. Radar is ideal for showing multi-dimensional strengths. (Chart.js Canvas)
+   - Chart 2 (Doughnut): Goal - Show composition of the 14 tasks across the 3 modules. Doughnut emphasizes the parts of a whole. (Chart.js Canvas)
+   - Chart 3 (Bar): Goal - Compare traditional marketing limitations vs. the multi-modal output capabilities of this tool. (Chart.js Canvas)
+-->
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tony老師品牌行銷 AI 工具包 SaaS 專業版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        body {
+            font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #2563EB, #F97316);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <header class="bg-slate-900 text-white py-20 px-6 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none" style="background-image: radial-gradient(#3B82F6 1px, transparent 1px); background-size: 20px 20px;"></div>
+        <div class="max-w-6xl mx-auto relative z-10 text-center">
+            <div class="inline-block bg-blue-600 text-white px-4 py-1 rounded-full text-sm font-bold mb-6 tracking-widest">2026 升級版</div>
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+                Tony老師品牌行銷 <br><span class="text-orange-500">AI 工具包</span> SaaS 專業版
+            </h1>
+            <p class="text-xl md:text-2xl font-light text-slate-300 max-w-3xl mx-auto mb-8">
+                從「聽說 AI 很厲害」到「每天都能用來賺錢」
+            </p>
+            <p class="text-lg text-slate-400 max-w-4xl mx-auto">
+                由資深數位行銷科技顧問親自規劃，將大師級品牌思維、行銷漏斗與最高階的「提示詞工程」完美封裝。這是一套幫助企業與學員高效量產國際水準行銷資產的落地框架。
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-24">
+
+        <section id="core-values">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">核心產品價值分析</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">我們拒絕讓 AI 盲目寫作。透過系統化的五大核心價值，工具包確保所有的產出都具備商業靈魂與精準的市場對焦。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <div class="order-2 md:order-1 space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-blue-100 text-blue-600 w-12 h-12 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">🏗️</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">先建地基，再蓋高樓</h3>
+                            <p class="text-slate-600 text-sm">強制建立 10 大維度品牌資料庫（核心賣點、目標受眾、絕對禁語等），讓 AI 徹底吸收品牌 DNA。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-orange-100 text-orange-600 w-12 h-12 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">🧙‍♂️</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">隱形提示詞工程</h3>
+                            <p class="text-slate-600 text-sm">點擊任務即可自動融合 Tony 老師的百萬級專業邏輯，瞬間生成給 ChatGPT / Midjourney 的最高規指令。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-emerald-100 text-emerald-600 w-12 h-12 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">🌐</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">多語言與多模態佈局</h3>
+                            <p class="text-slate-600 text-sm">一鍵生成「繁/英/日」三語文案、動態影片腳本、3D/2D 算圖指令與 AI 音樂風格標籤。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-purple-100 text-purple-600 w-12 h-12 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">👨‍🏫</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">教練從旁指引 (Coach Mode)</h3>
+                            <p class="text-slate-600 text-sm">內建實戰心法，提供如醍醐灌頂般的業界指導，讓工具成為陪伴思考的數位導師。</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-slate-100 text-slate-600 w-12 h-12 rounded-lg flex items-center justify-center text-2xl flex-shrink-0">📊</div>
+                        <div>
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">數據驅動的決策大腦</h3>
+                            <p class="text-slate-600 text-sm">配備強大的管理員後台，即時追蹤客戶活躍度與標籤，並呼叫 Gemini 產出深度策略洞察報告。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="order-1 md:order-2">
+                    <div class="chart-container">
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <p class="text-center text-xs text-slate-500 mt-4">雷達圖展示了本工具包在行銷五大維度的絕對優勢，全面超越傳統依靠直覺操作的 AI 工具。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="system-architecture">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">系統架構與 14 項核心任務</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">依循「品牌建立 ➔ 擴大曝光 ➔ 落地執行」的商業邏輯，拆解為三大模組。</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <div class="bg-blue-50 border-t-4 border-blue-600 rounded-b-2xl p-6 card-hover shadow-md">
+                    <div class="text-4xl mb-4">🧱</div>
+                    <h3 class="text-xl font-bold text-blue-900 mb-2">模組 A：核心模組</h3>
+                    <p class="text-blue-700 text-sm mb-4 font-bold">從 0 到 1 建立品牌基底</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li>✔️ 品牌一句話定位 (POS)</li>
+                        <li>✔️ 品牌故事三部曲</li>
+                        <li>✔️ 社群貼文三格式</li>
+                        <li>✔️ 促購文案設計</li>
+                        <li>✔️ QA 與客服回覆</li>
+                        <li>✔️ 節慶行銷活動</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-orange-50 border-t-4 border-orange-500 rounded-b-2xl p-6 card-hover shadow-md">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-bold text-orange-900 mb-2">模組 B：進階模組</h3>
+                    <p class="text-orange-700 text-sm mb-4 font-bold">視覺與影音擴大影響力</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li>✔️ AI 短影音腳本 (Veo 3)</li>
+                        <li>✔️ 圖像生成提示詞</li>
+                        <li>✔️ 商業海報生成</li>
+                        <li>✔️ 音樂生成提示詞</li>
+                        <li class="font-bold text-orange-600">⭐ 品牌代言人生成 (3D/2D)</li>
+                        <li class="font-bold text-orange-600">⭐ 品牌吉祥物生成 (3D/2D)</li>
+                    </ul>
+                </div>
+
+                <div class="bg-emerald-50 border-t-4 border-emerald-500 rounded-b-2xl p-6 card-hover shadow-md">
+                    <div class="text-4xl mb-4">⚙️</div>
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">模組 C：落地模組</h3>
+                    <p class="text-emerald-700 text-sm mb-4 font-bold">建立 SOP 與成效追蹤</p>
+                    <ul class="space-y-2 text-sm text-slate-700">
+                        <li>✔️ AI 工作流程建立 (Workflow)</li>
+                        <li>✔️ 內容日曆與 KPI 設定</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-white p-8 rounded-2xl shadow-lg border border-slate-100">
+                <div>
+                    <div class="chart-container">
+                        <canvas id="doughnutChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">任務分佈解析</h3>
+                    <p class="text-slate-600 mb-4">此甜甜圈圖顯示了系統任務的戰略分配。我們將大量資源投入在**「核心基底 (43%)」**與**「進階多模態曝光 (43%)」**，確保品牌擁有扎實的內容底蘊後，能透過影音與虛擬 IP 大幅擴散。</p>
+                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                        <p class="text-sm text-slate-700 font-bold mb-2">流程運作方向：</p>
+                        <div class="flex flex-col sm:flex-row items-center gap-2 text-sm text-slate-600 text-center font-bold">
+                            <div class="px-3 py-2 bg-blue-100 text-blue-700 rounded-md w-full">設定品牌 DNA</div>
+                            <div class="text-slate-400">➔</div>
+                            <div class="px-3 py-2 bg-orange-100 text-orange-700 rounded-md w-full">多模態資產生成</div>
+                            <div class="text-slate-400">➔</div>
+                            <div class="px-3 py-2 bg-emerald-100 text-emerald-700 rounded-md w-full">日曆排程與優化</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="multimodal-capabilities">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">降維打擊：多模態與虛擬 IP 佈局</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">行銷不再只有文字。系統精準轉譯高階 AI 指令，打通實體周邊變現模式。</p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-lg border border-slate-100 mb-8">
+                <div class="chart-container">
+                    <canvas id="barChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-slate-600 mt-6 max-w-3xl mx-auto">長條圖對比顯示，相較於傳統僅依賴純文字 AI 產出內容的作法，SaaS 專業版全面解鎖了高品質影像、短影音腳本、專屬品牌音樂，甚至最新的 3D 盲盒公仔模型生成能力。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-slate-800 text-white p-6 rounded-xl relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-10 text-9xl">🎁</div>
+                    <h4 class="text-xl font-bold text-orange-400 mb-3 flex items-center gap-2">⭐ 3D 盲盒公仔生成</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">模組 B 獨家功能！為品牌代言人與吉祥物一鍵生成「Pop Mart Style」或「Pixar Style」的 3D 算圖指令。不僅能產出社群吸睛素材，更能直接交由廠商開模，打造高利潤的實體 IP 周邊。</p>
+                </div>
+                <div class="bg-slate-800 text-white p-6 rounded-xl relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-10 text-9xl">🎬</div>
+                    <h4 class="text-xl font-bold text-blue-400 mb-3 flex items-center gap-2">⭐ Veo 3 短影音腳本</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">專為最新 AI 影片模型設計。產出完美的「16秒連續劇本 (痛點鉤子 + 體驗高光)」，嚴格包含人物定裝三視圖指令與結尾金句，確保 AI 生成的影片人物一致且具備商業轉換力。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="workflow-features">
+            <div class="mb-10 text-center">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">獨家加速器：自動化創作流</h2>
+                <p class="text-slate-600 max-w-2xl mx-auto">減少 80% 的繁瑣設定，讓大腦回歸行銷策略本質。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500 text-center card-hover">
+                    <div class="text-4xl mb-4">🔍</div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">聯網智能帶入</h4>
+                    <p class="text-xs text-slate-600">呼叫 Gemini 2.5 Flash 聯網爬取真實評價，5 秒內自動推斷並填寫完 10 大品牌設定欄位。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500 text-center card-hover">
+                    <div class="text-4xl mb-4">💾</div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">本地端資料庫</h4>
+                    <p class="text-xs text-slate-600">行銷代理商可建立多個品牌設定檔，一鍵快速切換調用，無需重複繁瑣輸入。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500 text-center card-hover">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">即時 Prompt 複製</h4>
+                    <p class="text-xs text-slate-600">左側設定參數，右側即時拼裝成百萬級的複雜 Prompt，一鍵點擊即可貼入慣用的 AI 工具。</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-indigo-500 text-center card-hover">
+                    <div class="text-4xl mb-4">📈</div>
+                    <h4 class="text-lg font-bold text-slate-800 mb-2">管理員洞察後台</h4>
+                    <p class="text-xs text-slate-600">視覺化監測會員活躍度與點擊標籤，一鍵生成《客戶行為洞察與策略建議報告》。</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-gradient-to-br from-slate-900 to-blue-900 text-white rounded-3xl p-10 md:p-16 text-center shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-64 h-64 bg-orange-500 rounded-full blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
+            <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-500 rounded-full blur-3xl opacity-20 transform -translate-x-1/2 translate-y-1/2"></div>
+            
+            <div class="text-5xl mb-6 opacity-80">💡</div>
+            <blockquote class="text-xl md:text-3xl font-light italic mb-8 max-w-4xl mx-auto leading-relaxed">
+                「定位不是貪心，而是取捨。AI 不會取代行銷人，<br class="hidden md:block">但會使用 AI 的行銷人，將會取代不學無術的競爭者。」
+            </blockquote>
+            <p class="font-bold text-orange-400 tracking-widest uppercase mb-10">— Tony 老師</p>
+            
+            <div class="max-w-2xl mx-auto text-slate-300 text-sm md:text-base">
+                <p>跟著這套系統的引導，您將不再畏懼空白的對話框。從今天起，您擁有了一位 24 小時待命、精通多國語言與多媒體設計的首席行銷長 (CMO)。</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-100 text-center py-8 text-slate-500 text-sm border-t border-slate-200">
+        <p>此資訊圖表專為展示 Tony老師品牌行銷 AI 工具包架構所設計</p>
+    </footer>
+
+    <script>
+        const tooltipMultiLineConfig = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                                return label.join(' ');
+                            } else {
+                                return label;
+                            }
+                        }
+                    }
+                },
+                legend: {
+                    labels: { font: { family: "'PingFang TC', 'Microsoft JhengHei', sans-serif" } }
+                }
+            },
+            responsive: true,
+            maintainAspectRatio: false
+        };
+
+        // 1. Radar Chart (Core Values)
+        const ctxRadar = document.getElementById('radarChart').getContext('2d');
+        new Chart(ctxRadar, {
+            type: 'radar',
+            data: {
+                labels: [
+                    ['Brand Asset', 'First (品牌基底)'], 
+                    ['Invisible', 'Prompt (隱形提示詞)'], 
+                    ['Multi-modal', 'Layout (多模態佈局)'], 
+                    ['Coach Mode', 'Guide (教練指引)'], 
+                    ['AI Admin', 'Insight (數據洞察)']
+                ],
+                datasets: [{
+                    label: 'SaaS 專業版能力指標',
+                    data: [100, 95, 100, 90, 95],
+                    backgroundColor: 'rgba(37, 99, 235, 0.2)', // blue-600 with opacity
+                    borderColor: '#2563EB', // blue-600
+                    pointBackgroundColor: '#F97316', // orange-500
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#F97316'
+                }]
+            },
+            options: {
+                ...tooltipMultiLineConfig,
+                scales: {
+                    r: {
+                        angleLines: { color: 'rgba(0,0,0,0.1)' },
+                        grid: { color: 'rgba(0,0,0,0.1)' },
+                        pointLabels: {
+                            font: { family: "'PingFang TC', 'Microsoft JhengHei', sans-serif", size: 12, weight: 'bold' },
+                            color: '#1E293B' // slate-800
+                        },
+                        ticks: { display: false, min: 0, max: 100 }
+                    }
+                }
+            }
+        });
+
+        // 2. Doughnut Chart (Task Distribution)
+        const ctxDoughnut = document.getElementById('doughnutChart').getContext('2d');
+        new Chart(ctxDoughnut, {
+            type: 'doughnut',
+            data: {
+                labels: [
+                    ['模組 A：核心模組', '(品牌基底)'], 
+                    ['模組 B：進階模組', '(視覺與影音)'], 
+                    ['模組 C：落地模組', '(SOP與追蹤)']
+                ],
+                datasets: [{
+                    data: [6, 6, 2],
+                    backgroundColor: [
+                        '#2563EB', // blue-600
+                        '#F97316', // orange-500
+                        '#10B981'  // emerald-500
+                    ],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                ...tooltipMultiLineConfig,
+                cutout: '70%',
+                plugins: {
+                    ...tooltipMultiLineConfig.plugins,
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        // 3. Bar Chart (Multi-modal Comparison)
+        const ctxBar = document.getElementById('barChart').getContext('2d');
+        new Chart(ctxBar, {
+            type: 'bar',
+            data: {
+                labels: [
+                    ['純文字與', '文案生成'], 
+                    ['高品質影像', '與海報'], 
+                    ['16秒短影音', '分鏡腳本'], 
+                    ['AI 音樂與', '風格標籤'], 
+                    ['3D 盲盒與', '虛擬 IP']
+                ],
+                datasets: [
+                    {
+                        label: '傳統提示詞工具能力',
+                        data: [90, 40, 10, 5, 0],
+                        backgroundColor: '#CBD5E1', // slate-300
+                        borderRadius: 4
+                    },
+                    {
+                        label: 'Tony 老師 SaaS 專業版',
+                        data: [100, 100, 100, 100, 100],
+                        backgroundColor: '#F97316', // orange-500
+                        borderRadius: 4
+                    }
+                ]
+            },
+            options: {
+                ...tooltipMultiLineConfig,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 110,
+                        grid: { color: 'rgba(0,0,0,0.05)' },
+                        ticks: { display: false }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: {
+                            font: { family: "'PingFang TC', 'Microsoft JhengHei', sans-serif", weight: 'bold' }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
